@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/competitorListFragment">
+
+    <fragment
+        android:id="@+id/competitorListFragment"
+        android:name="com.karateclub.db.ui.list.CompetitorListFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_competitor_list">
+        <action
+            android:id="@+id/action_list_to_addCompetitor"
+            app:destination="@id/editCompetitorFragment" />
+        <action
+            android:id="@+id/action_list_to_details"
+            app:destination="@id/competitorDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editCompetitorFragment"
+        android:name="com.karateclub.db.ui.edit.EditCompetitorFragment"
+        android:label="@string/title_competitor"
+        tools:layout="@layout/fragment_edit_competitor">
+        <argument
+            android:name="competitorId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/competitorDetailsFragment"
+        android:name="com.karateclub.db.ui.details.CompetitorDetailsFragment"
+        android:label="@string/title_details"
+        tools:layout="@layout/fragment_competitor_details">
+        <argument
+            android:name="competitorId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_details_to_edit"
+            app:destination="@id/editCompetitorFragment" />
+        <action
+            android:id="@+id/action_details_to_results"
+            app:destination="@id/resultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultsFragment"
+        android:name="com.karateclub.db.ui.results.ResultsFragment"
+        android:label="@string/title_results"
+        tools:layout="@layout/fragment_results">
+        <argument
+            android:name="competitorId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_results_to_editResult"
+            app:destination="@id/editResultFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editResultFragment"
+        android:name="com.karateclub.db.ui.results.EditResultFragment"
+        android:label="@string/title_result"
+        tools:layout="@layout/fragment_edit_result">
+        <argument
+            android:name="competitorId"
+            app:argType="long" />
+        <argument
+            android:name="resultId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
+
+</navigation>

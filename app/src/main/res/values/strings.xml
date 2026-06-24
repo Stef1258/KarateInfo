@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Карате Клуб</string>
+
+    <!-- Заглавия на екрани -->
+    <string name="title_competitor">Състезател</string>
+    <string name="title_details">Профил</string>
+    <string name="title_results">Резултати</string>
+    <string name="title_result">Резултат</string>
+
+    <!-- Списък -->
+    <string name="add_competitor">Добави състезател</string>
+    <string name="scan_qr">Сканирай QR</string>
+    <string name="empty_competitors">Все още няма състезатели.\nДобавете първия с бутона +</string>
+    <string name="debut_year_short">Дебют: %1$d</string>
+
+    <!-- Редакция на състезател -->
+    <string name="hint_full_name">Име и фамилия</string>
+    <string name="hint_debut_year">Дебютна година</string>
+    <string name="hint_belt">Пояс / степен (по избор)</string>
+    <string name="take_photo">Снимка с камера</string>
+    <string name="pick_gallery">Избери от галерия</string>
+    <string name="save">Запази</string>
+    <string name="cancel">Отказ</string>
+    <string name="error_name_required">Въведете име</string>
+    <string name="error_year_invalid">Невалидна година</string>
+    <string name="photo_desc">Снимка на състезателя</string>
+    <string name="permission_camera_denied">Няма достъп до камерата</string>
+
+    <!-- Профил / статистика -->
+    <string name="edit">Редакция</string>
+    <string name="delete">Изтрий</string>
+    <string name="manage_results">Резултати от турнири</string>
+    <string name="stat_participations">Участия</string>
+    <string name="stat_medals">Медали</string>
+    <string name="stat_gold">Злато</string>
+    <string name="stat_silver">Сребро</string>
+    <string name="stat_bronze">Бронз</string>
+    <string name="chart_placement_title">Класиране през годините (по-ниско = по-добре)</string>
+    <string name="chart_participations_title">Участия по години</string>
+    <string name="chart_medals_title">Медали по дисциплина</string>
+    <string name="chart_types_title">Турнири по вид</string>
+    <string name="qr_title">QR код на състезателя</string>
+    <string name="no_data_charts">Добавете резултати, за да се появят графиките.</string>
+    <string name="share_stats">Сподели статистика</string>
+    <string name="delete_competitor_title">Изтриване на състезател</string>
+    <string name="delete_competitor_message">Сигурни ли сте? Ще се изтрият и всички резултати на този състезател.</string>
+
+    <!-- Резултати -->
+    <string name="add_result">Добави резултат</string>
+    <string name="empty_results">Няма въведени резултати.\nДобавете с бутона +</string>
+    <string name="hint_tournament_name">Име на турнир</string>
+    <string name="hint_tournament_type">Вид турнир</string>
+    <string name="hint_discipline">Дисциплина</string>
+    <string name="hint_age_category">Възрастова категория</string>
+    <string name="hint_weight_category">Килограмова категория</string>
+    <string name="hint_year">Година</string>
+    <string name="hint_placement">Класиране (място)</string>
+    <string name="hint_medal">Медал</string>
+    <string name="delete_result_title">Изтриване на резултат</string>
+    <string name="delete_result_message">Да изтрия ли този резултат?</string>
+    <string name="result_line">%1$d място · %2$s</string>
+
+    <!-- QR -->
+    <string name="qr_not_found">Кодът не е разпознат като състезател.</string>
+    <string name="qr_competitor_missing">Състезателят от QR кода не е намерен.</string>
+    <string name="scan_prompt">Насочете камерата към QR кода</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.KarateClub" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Зелено - primary -->
+        <item name="colorPrimary">@color/club_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/club_green_container</item>
+        <item name="colorOnPrimaryContainer">@color/club_green_dark</item>
+
+        <!-- Червено - secondary -->
+        <item name="colorSecondary">@color/club_red</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/club_red_container</item>
+        <item name="colorOnSecondaryContainer">@color/club_red</item>
+
+        <!-- Синьо - tertiary -->
+        <item name="colorTertiary">@color/club_blue</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/club_blue_container</item>
+        <item name="colorOnTertiaryContainer">@color/club_blue</item>
+
+        <!-- Бели повърхности (основен цвят на клуба) -->
+        <item name="android:colorBackground">@color/surface_light</item>
+        <item name="colorSurface">@color/surface_light</item>
+        <item name="colorOnSurface">@color/on_surface_light</item>
+
+        <!-- Лента за състоянието -->
+        <item name="android:statusBarColor">@color/club_green</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

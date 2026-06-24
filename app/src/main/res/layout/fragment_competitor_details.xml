@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Заглавен панел: снимка + име -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="@color/club_green">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imagePhoto"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:scaleType="centerCrop"
+                    android:background="@color/club_green_container"
+                    android:contentDescription="@string/photo_desc"
+                    app:shapeAppearanceOverlay="@style/CircleImage"
+                    app:srcCompat="@drawable/ic_person" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        tools:text="Иван Петров" />
+
+                    <TextView
+                        android:id="@+id/textDebut"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        tools:text="Дебют: 2019" />
+
+                    <TextView
+                        android:id="@+id/textBelt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/club_green_light"
+                        tools:text="Черен 1 дан" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Обобщени числа -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <include layout="@layout/widget_stat" android:id="@+id/statParticipations"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <include layout="@layout/widget_stat" android:id="@+id/statGold"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <include layout="@layout/widget_stat" android:id="@+id/statSilver"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <include layout="@layout/widget_stat" android:id="@+id/statBronze"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </LinearLayout>
+
+        <!-- Бутони действия -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonResults"
+                style="@style/Widget.Material3.Button.Icon"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/manage_results"
+                app:backgroundTint="@color/club_blue"
+                app:icon="@drawable/ic_trophy" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonShare"
+                style="@style/Widget.Material3.Button.TonalButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/share_stats"
+                app:icon="@drawable/ic_share" />
+        </LinearLayout>
+
+        <!-- Празно състояние за графиките -->
+        <TextView
+            android:id="@+id/textNoData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/no_data_charts"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <!-- Контейнер с графиките -->
+        <LinearLayout
+            android:id="@+id/chartsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView style="@style/ChartTitle" android:text="@string/chart_placement_title" />
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chartPlacement"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginBottom="20dp" />
+
+            <TextView style="@style/ChartTitle" android:text="@string/chart_participations_title" />
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/chartParticipations"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginBottom="20dp" />
+
+            <TextView style="@style/ChartTitle" android:text="@string/chart_medals_title" />
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/chartMedals"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginBottom="20dp" />
+
+            <TextView style="@style/ChartTitle" android:text="@string/chart_types_title" />
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/chartTypes"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginBottom="20dp" />
+        </LinearLayout>
+
+        <!-- QR код -->
+        <TextView style="@style/ChartTitle" android:text="@string/qr_title" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/white">
+
+            <ImageView
+                android:id="@+id/imageQr"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:padding="12dp"
+                android:contentDescription="@string/qr_title" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+    </LinearLayout>
+</ScrollView>
